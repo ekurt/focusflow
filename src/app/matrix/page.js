@@ -1,28 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getTasks } from "@/lib/taskService";
 import MatrixGrid from "@/components/MatrixGrid";
 import MatrixPoint from "@/components/MatrixPoint";
-import { useMounted } from "@/lib/useMounted";
+import { getTasks } from "@/lib/taskService";
 
 export default function MatrixPage() {
-  const mounted = useMounted();
-  const [tasks, setTasks] = useState([]);
-
-  useEffect(() => {
-    if (mounted) {
-      setTasks(getTasks());
-    }
-  }, [mounted]);
-
-  if (!mounted) {
-    return null; // 👈 hydration safe
-  }
+  const tasks = getTasks();
 
   return (
     <div className="max-w-3xl mx-auto py-8">
       <h2 className="text-2xl font-semibold mb-4">Priority Matrix</h2>
+
+      {tasks.length === 0 && (
+        <p className="text-sm text-gray-500">
+          No tasks yet. Add tasks to see the matrix.
+        </p>
+      )}
 
       <MatrixGrid>
         {tasks.map((task) => (

@@ -1,7 +1,11 @@
 export default function MatrixPoint({ task }) {
   const size = 12;
-  const left = `${(task.effort / 5) * 100}%`;
-  const top = `${100 - (task.impact / 5) * 100}%`;
+
+  const effort = Number(task.effort);
+  const impact = Number(task.impact);
+
+  const left = `${(effort / 5) * 100}%`;
+  const top = `${100 - (impact / 5) * 100}%`;
 
   const color =
     task.priority >= 2
