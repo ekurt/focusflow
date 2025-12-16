@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# FocusFlow
 
-## Getting Started
+FocusFlow is a task prioritization tool designed to reduce decision fatigue and help users focus on what truly matters.
 
-First, run the development server:
+Instead of managing endless to-do lists, FocusFlow helps users **identify high-impact tasks**, visualize priorities, and reflect on how they spend their time.
+
+---
+
+## 🧠 The Problem
+
+Most task management tools focus on *what* needs to be done, but not *what matters most*.
+
+Common problems:
+- Too many tasks, no clarity
+- High effort tasks stealing time from impactful ones
+- Decision fatigue every morning
+- No reflection on weekly work patterns
+
+---
+
+## ✨ The Solution
+
+FocusFlow is built around **Impact vs Effort thinking**.
+
+It helps users:
+- Assign impact and effort to tasks
+- Automatically calculate priorities
+- Visualize tasks on a priority matrix
+- Focus only on the most important tasks each day
+- Reflect weekly on how time was spent
+
+---
+
+## 🧩 Core Features
+
+### ✅ Task Management
+- Create tasks with impact and effort values
+- Automatic priority calculation
+- Local persistence (localStorage)
+
+### 🎯 Priority Matrix
+- 2×2 visualization (Impact × Effort)
+- Color-coded priority points
+- Hover details for quick inspection
+- Click-to-focus interaction
+
+### 🔥 Daily Focus
+- Automatically selects top 3 priority tasks
+- Reduces daily decision fatigue
+- Encourages intentional work
+
+### 📊 Weekly Review
+- Task completion overview
+- Average priority insights
+- Quadrant-based task distribution
+- Encourages reflection and improvement
+
+---
+
+## 🏗️ Architecture Overview
+
+FocusFlow follows a **clean, layered architecture**:
+
+- **UI Layer**
+  - React components
+  - Tailwind CSS for styling
+
+- **Domain & Logic Layer**
+  - Task model
+  - Priority calculation
+  - Focus & review services
+
+- **Persistence Layer**
+  - LocalStorage-based storage
+  - Client-only access guards
+
+This separation keeps the app:
+- Testable
+- Maintainable
+- Easy to extend with a backend later
+
+---
+
+## ⚙️ Tech Stack
+
+- **Next.js (App Router)**
+- **React 18**
+- **Tailwind CSS v4**
+- **pnpm**
+- **LocalStorage**
+- **Git (feature-based workflow)**
+
+---
+
+## 🛠️ Key Technical Decisions
+
+### Client-only Rendering Guards
+LocalStorage is accessed safely using client-only mounting patterns to avoid hydration mismatches.
+
+### Stateless Pages
+Pages do not store duplicated state.
+Data is always derived from a single source of truth.
+
+### Service-based Logic
+All business logic lives outside UI components for clarity and reuse.
+
+---
+
+## 📦 Getting Started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
+Then open:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Future Improvements
 
-## Learn More
+- Backend persistence
+- User authentication
+- Weekly charts & trends
+- Task completion flow
+- Mobile optimizations
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 👤 Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Built as a case study to explore:
 
-## Deploy on Vercel
+- Product thinking
+- Decision-focused UX
+- Modern React & Next.js patterns
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
