@@ -1,20 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { getTasks } from "@/lib/taskService";
 import TaskCard from "@/components/TaskCard";
 import TaskForm from "@/components/TaskForm";
 
 export default function TasksPage() {
-  const [tasks, setTasks] = useState([]);
-
-  useEffect(() => {
-    setTasks(getTasks());
-  }, []);
+  const tasks = getTasks();
 
   return (
     <div className="max-w-3xl mx-auto py-8">
-      <TaskForm onAdd={(task) => setTasks((prev) => [...prev, task])} />
+      <TaskForm />
+
       <h2 className="text-2xl font-semibold mb-6">Tasks</h2>
 
       {tasks.length === 0 && (

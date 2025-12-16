@@ -3,30 +3,28 @@
 import { useState } from "react";
 import { addTask } from "@/lib/taskService";
 
-export default function TaskForm({ onAdd }) {
+export default function TaskForm() {
   const [title, setTitle] = useState("");
   const [impact, setImpact] = useState(3);
   const [effort, setEffort] = useState(3);
 
   function handleSubmit(e) {
     e.preventDefault();
-
     if (!title.trim()) return;
 
-    const task = addTask({
+    addTask({
       title,
       impact: Number(impact),
       effort: Number(effort),
     });
 
-    onAdd(task);
     setTitle("");
   }
 
   return (
     <form
-      onSubmit={handleSubmit}
       className="mb-6 p-4 border rounded-lg bg-gray-50"
+      onSubmit={handleSubmit}
     >
       <h3 className="font-medium mb-3">New Task</h3>
 
