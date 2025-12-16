@@ -3,8 +3,15 @@
 import { getTasks } from "@/lib/taskService";
 import TaskCard from "@/components/TaskCard";
 import TaskForm from "@/components/TaskForm";
+import { useMounted } from "@/lib/useMounted";
 
 export default function TasksPage() {
+  const mounted = useMounted();
+
+  if (!mounted) {
+    return null; // 👈 hydration-safe
+  }
+
   const tasks = getTasks();
 
   return (
