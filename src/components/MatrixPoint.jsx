@@ -1,5 +1,8 @@
+import { useState } from "react";
+import MatrixTooltip from "./MatrixTooltip";
+
 export default function MatrixPoint({ task }) {
-  const size = 12;
+  const [hovered, setHovered] = useState(false);
 
   const effort = Number(task.effort);
   const impact = Number(task.impact);
@@ -16,15 +19,18 @@ export default function MatrixPoint({ task }) {
 
   return (
     <div
-      className={`absolute ${color} rounded-full`}
+      className="absolute"
       style={{
-        width: size,
-        height: size,
         left,
         top,
         transform: "translate(-50%, -50%)",
       }}
-      title={task.title}
-    />
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div className={`w-3 h-3 rounded-full ${color} cursor-pointer`} />
+
+      {hovered && <MatrixTooltip task={task} />}
+    </div>
   );
 }
