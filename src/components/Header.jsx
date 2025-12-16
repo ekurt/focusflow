@@ -13,6 +13,7 @@ export default function Header() {
         <Link href="/matrix">Matrix</Link>
         {" | "}
         <Link href="/focus">Focus</Link>
+        <Link href="/review">Review</Link>
       </nav>
     </header>
   );
