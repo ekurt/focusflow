@@ -25,6 +25,14 @@ export default function MatrixPage() {
           <MatrixPoint key={task.id} task={task} />
         ))}
       </MatrixGrid>
+      <div className="mt-6 grid grid-cols-2 gap-4 text-xs text-gray-600">
+        <p>
+          <strong>Top-left:</strong> High impact, low effort → Do first
+        </p>
+        <p>
+          <strong>Bottom-right:</strong> Low impact, high effort → Avoid
+        </p>
+      </div>
     </div>
   );
 }
