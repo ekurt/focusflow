@@ -12,8 +12,8 @@ export default function MatrixPage() {
       <h2 className="text-2xl font-semibold mb-4">Priority Matrix</h2>
 
       {tasks.length === 0 && (
-        <p className="text-sm text-gray-500">
-          No tasks yet. Add tasks to see the matrix.
+        <p className="text-sm text-gray-500 mb-4">
+          Add tasks to visualize your priorities.
         </p>
       )}
 

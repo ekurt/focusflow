@@ -18,7 +18,12 @@ export default function TasksPage() {
       <h2 className="text-2xl font-semibold mb-6">Tasks</h2>
 
       {tasks.length === 0 && (
-        <p className="text-gray-500">No tasks yet. Add one to get started.</p>
+        <div className="mt-8 rounded-lg border border-dashed p-6 text-center">
+          <p className="text-gray-600">You don’t have any tasks yet.</p>
+          <p className="text-sm text-gray-500 mt-1">
+            Start by adding something meaningful to focus on.
+          </p>
+        </div>
       )}
 
       <div className="space-y-4">

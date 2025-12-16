@@ -15,7 +15,9 @@ export default function FocusPage() {
       </p>
 
       {focusTasks.length === 0 && (
-        <p className="text-gray-500">No tasks available for focus.</p>
+        <p className="text-gray-500">
+          You’re clear for today. Add tasks to get started.
+        </p>
       )}
 
       <div className="space-y-4">
