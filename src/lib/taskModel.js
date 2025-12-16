@@ -1,18 +1,7 @@
-export function createTask({
-  title,
-  description = "",
-  impact = 1,
-  effort = 1,
-  category = "general",
-}) {
+export function createTask(input) {
   return {
-    id: crypto.randomUUID(),
-    title,
-    description,
-    impact,
-    effort,
-    category,
+    id: `${Date.now()}-${Math.random()}`,
+    ...input,
     status: "planned",
-    createdAt: new Date().toISOString(),
   };
 }
