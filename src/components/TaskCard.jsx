@@ -21,36 +21,45 @@ export default function TaskCard({ task, onChange }) {
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-lg border p-4 bg-white">
-      <input
-        type="checkbox"
-        checked={isDone}
-        onChange={toggleStatus}
-        className="h-4 w-4"
-      />
+    <div
+      className="
+        group rounded-xl border border-gray-200 bg-white p-4
+        transition-shadow hover:shadow-sm
+      "
+    >
+      <div className="flex items-start gap-3">
+        <input
+          type="checkbox"
+          checked={isDone}
+          onChange={toggleStatus}
+          className="mt-1 h-4 w-4"
+        />
 
-      <div className="flex-1">
-        <p
-          className={`font-medium ${
-            isDone ? "line-through text-gray-400" : ""
-          }`}
+        <div className="flex-1">
+          <p
+            className={`font-medium ${
+              isDone ? "line-through text-gray-400" : "text-gray-900"
+            }`}
+          >
+            {task.title}
+          </p>
+
+          <p className="mt-1 text-sm text-gray-500">
+            Impact: {task.impact} · Effort: {task.effort} · Priority:{" "}
+            {task.priority}
+          </p>
+        </div>
+
+        <button
+          onClick={handleDelete}
+          className="
+            text-gray-400 opacity-0 transition group-hover:opacity-100 hover:text-red-500 cursor-pointer
+          "
+          title="Delete task"
         >
-          {task.title}
-        </p>
-
-        <p className="text-sm text-gray-500">
-          Impact: {task.impact} · Effort: {task.effort} · Priority:{" "}
-          {task.priority}
-        </p>
+          🗑️
+        </button>
       </div>
-
-      <button
-        onClick={handleDelete}
-        className="text-red-500 hover:text-red-700"
-        title="Delete task"
-      >
-        🗑️
-      </button>
     </div>
   );
 }
