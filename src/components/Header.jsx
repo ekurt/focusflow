@@ -5,16 +5,12 @@ export default function Header() {
     <header>
       <h1>FocusFlow</h1>
 
-      <nav>
-        <Link href="/">Dashboard</Link>
-        {" | "}
-        <Link href="/tasks">Tasks</Link>
-        {" | "}
-        <Link href="/matrix">Matrix</Link>
-        {" | "}
-        <Link href="/focus">Focus</Link>
-        {" | "}
-        <Link href="/review">Review</Link>
+      <nav className="flex gap-4">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/tasks">Tasks</a>
+        <a href="/matrix">Matrix</a>
+        <a href="/focus">Focus</a>
+        <a href="/review">Review</a>
       </nav>
     </header>
   );
