@@ -16,7 +16,6 @@ export default function TasksPage() {
 
   return (
     <div className="max-w-3xl mx-auto py-8">
-      {/* 👇 tick burada BİLİNÇLİ olarak okunuyor */}
       <span className="hidden">{tick}</span>
 
       <TaskForm onTaskAdded={() => setTick((t) => t + 1)} />
@@ -31,7 +30,11 @@ export default function TasksPage() {
 
       <div className="space-y-4">
         {tasks.map((task) => (
-          <TaskCard key={task.id} task={task} />
+          <TaskCard
+            key={task.id}
+            task={task}
+            onChange={() => setTick((t) => t + 1)}
+          />
         ))}
       </div>
     </div>
