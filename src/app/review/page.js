@@ -1,10 +1,18 @@
 "use client";
 
+import { getTasks } from "@/lib/taskService";
 import { getWeeklyStats } from "@/lib/reviewService";
+import { useMounted } from "@/lib/useMounted";
 import StatCard from "@/components/StatCard";
 
 export default function ReviewPage() {
-  const stats = getWeeklyStats();
+  const mounted = useMounted();
+
+  if (!mounted) return null;
+
+  // ✅ localStorage sadece burada okunur
+  const tasks = getTasks();
+  const stats = getWeeklyStats(tasks);
 
   return (
     <div className="max-w-4xl mx-auto py-8">

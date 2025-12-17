@@ -1,8 +1,4 @@
-import { getTasks } from "./taskService";
-
-export function getDailyFocusTasks(limit = 3) {
-  const tasks = getTasks();
-
+export function getDailyFocusTasks(tasks, limit = 3) {
   return tasks
     .filter((task) => task.status !== "done")
     .sort((a, b) => b.priority - a.priority)

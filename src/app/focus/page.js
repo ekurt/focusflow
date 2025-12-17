@@ -1,10 +1,19 @@
 "use client";
 
+import { getTasks } from "@/lib/taskService";
 import { getDailyFocusTasks } from "@/lib/focusService";
+import { useMounted } from "@/lib/useMounted";
 import FocusCard from "@/components/FocusCard";
 
 export default function FocusPage() {
-  const focusTasks = getDailyFocusTasks();
+  const mounted = useMounted();
+
+  if (!mounted) {
+    return null;
+  }
+
+  const tasks = getTasks();
+  const focusTasks = getDailyFocusTasks(tasks);
 
   return (
     <div className="max-w-3xl mx-auto py-8">

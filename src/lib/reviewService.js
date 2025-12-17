@@ -1,8 +1,4 @@
-import { getTasks } from "./taskService";
-
-export function getWeeklyStats() {
-  const tasks = getTasks();
-
+export function getWeeklyStats(tasks) {
   const total = tasks.length;
   const completed = tasks.filter((t) => t.status === "done").length;
 
