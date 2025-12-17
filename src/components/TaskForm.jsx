@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { addTask } from "@/lib/taskService";
 
-export default function TaskForm() {
+export default function TaskForm({ onTaskAdded }) {
   const [title, setTitle] = useState("");
   const [impact, setImpact] = useState(3);
   const [effort, setEffort] = useState(3);
@@ -19,6 +19,7 @@ export default function TaskForm() {
     });
 
     setTitle("");
+    onTaskAdded?.();
   }
 
   return (
@@ -62,7 +63,10 @@ export default function TaskForm() {
         </label>
       </div>
 
-      <button type="submit" className="bg-black text-white px-4 py-2 rounded">
+      <button
+        disabled={!title.trim()}
+        className="bg-black disabled:bg-gray-400 text-white px-4 py-2 rounded"
+      >
         Add Task
       </button>
     </form>
