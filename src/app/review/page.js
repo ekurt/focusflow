@@ -10,15 +10,16 @@ export default function ReviewPage() {
 
   if (!mounted) return null;
 
-  // ✅ localStorage sadece burada okunur
   const tasks = getTasks();
   const stats = getWeeklyStats(tasks);
 
   return (
     <div className="max-w-4xl mx-auto py-8">
-      <h2 className="text-2xl font-semibold mb-2">Weekly Review</h2>
+      <h1 className="text-3xl font-semibold tracking-tight mb-2">
+        Weekly Review
+      </h1>
 
-      <p className="text-sm text-gray-600 mb-6">
+      <p className="text-sm text-gray-600 mb-8">
         Reflect on how you spent your time this week.
       </p>
 

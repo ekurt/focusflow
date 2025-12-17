@@ -17,9 +17,11 @@ export default function FocusPage() {
 
   return (
     <div className="max-w-3xl mx-auto py-8">
-      <h2 className="text-2xl font-semibold mb-2">Daily Focus</h2>
+      <h1 className="text-3xl font-semibold tracking-tight mb-2">
+        Daily Focus
+      </h1>
 
-      <p className="text-sm text-gray-600 mb-6">
+      <p className="text-sm text-gray-600 mb-8">
         Focus only on these tasks today.
       </p>
 

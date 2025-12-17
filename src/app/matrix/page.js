@@ -18,8 +18,16 @@ export default function MatrixPage() {
 
   return (
     <div className="max-w-3xl mx-auto py-8">
-      <h2 className="text-2xl font-semibold mb-4">Priority Matrix</h2>
       <span className="hidden">{tick}</span>
+
+      <h1 className="text-3xl font-semibold tracking-tight mb-2">
+        Priority Matrix
+      </h1>
+
+      <p className="text-sm text-gray-600 mb-8">
+        Visualize your tasks based on impact and effort to quickly identify what
+        to focus on and what to avoid.
+      </p>
 
       {tasks.length === 0 && (
         <p className="text-sm text-gray-500 mb-4">

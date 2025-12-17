@@ -18,9 +18,14 @@ export default function TasksPage() {
     <div className="max-w-3xl mx-auto py-8">
       <span className="hidden">{tick}</span>
 
-      <TaskForm onTaskAdded={() => setTick((t) => t + 1)} />
+      <h1 className="text-3xl font-semibold tracking-tight mb-2">Tasks</h1>
 
-      <h2 className="text-2xl font-semibold mb-6">Tasks</h2>
+      <p className="text-sm text-gray-600 mb-8">
+        Capture everything you need to do, assign impact and effort, and let
+        FocusFlow calculate what truly deserves your attention.
+      </p>
+
+      <TaskForm onTaskAdded={() => setTick((t) => t + 1)} />
 
       {tasks.length === 0 && (
         <div className="mt-8 rounded-lg border border-dashed p-6 text-center">

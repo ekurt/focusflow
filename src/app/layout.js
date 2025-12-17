@@ -9,9 +9,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>
+      <body className="bg-gray-50 text-gray-900">
         <Header />
-        <main>{children}</main>
+
+        <main className="max-w-5xl mx-auto px-4 py-10">{children}</main>
       </body>
     </html>
   );
