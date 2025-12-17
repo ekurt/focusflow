@@ -37,3 +37,10 @@ export function updateTask(id, updates) {
   saveTasks(updatedTasks);
   return updatedTasks;
 }
+
+export function deleteTask(id) {
+  const tasks = getStoredTasks();
+  const updatedTasks = tasks.filter((task) => task.id !== id);
+  saveTasks(updatedTasks);
+  return updatedTasks;
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { updateTask } from "@/lib/taskService";
+import { updateTask, deleteTask } from "@/lib/taskService";
 
 export default function TaskCard({ task, onChange }) {
   const isDone = task.status === "done";
@@ -9,7 +9,14 @@ export default function TaskCard({ task, onChange }) {
     updateTask(task.id, {
       status: isDone ? "planned" : "done",
     });
+    onChange?.();
+  }
 
+  function handleDelete() {
+    const ok = window.confirm("Are you sure you want to delete this task?");
+    if (!ok) return;
+
+    deleteTask(task.id);
     onChange?.();
   }
 
@@ -36,6 +43,14 @@ export default function TaskCard({ task, onChange }) {
           {task.priority}
         </p>
       </div>
+
+      <button
+        onClick={handleDelete}
+        className="text-red-500 hover:text-red-700"
+        title="Delete task"
+      >
+        🗑️
+      </button>
     </div>
   );
 }
