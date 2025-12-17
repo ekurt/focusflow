@@ -14,7 +14,7 @@ export default function ReviewPage() {
   const stats = getWeeklyStats(tasks);
 
   return (
-    <div className="max-w-4xl mx-auto py-8">
+    <div className="max-w-5xl mx-auto py-8">
       <h1 className="text-3xl font-semibold tracking-tight mb-2">
         Weekly Review
       </h1>

@@ -16,7 +16,7 @@ export default function FocusPage() {
   const focusTasks = getDailyFocusTasks(tasks);
 
   return (
-    <div className="max-w-3xl mx-auto py-8">
+    <div className="max-w-5xl mx-auto py-8">
       <h1 className="text-3xl font-semibold tracking-tight mb-2">
         Daily Focus
       </h1>

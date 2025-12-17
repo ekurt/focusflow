@@ -15,7 +15,7 @@ export default function TasksPage() {
   const tasks = getTasks();
 
   return (
-    <div className="max-w-3xl mx-auto py-8">
+    <div className="max-w-5xl mx-auto py-8">
       <span className="hidden">{tick}</span>
 
       <h1 className="text-3xl font-semibold tracking-tight mb-2">Tasks</h1>
