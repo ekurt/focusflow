@@ -19,7 +19,7 @@ export default function ReviewPage() {
         Weekly Review
       </h1>
 
-      <p className="text-sm text-gray-600 mb-8">
+      <p className="text-sm text-gray-600 mb-8 max-w-2xl">
         Reflect on how you spent your time this week.
       </p>
 

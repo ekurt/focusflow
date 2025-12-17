@@ -40,6 +40,10 @@ export default function DashboardPage() {
       <div>
         <h2 className="text-xl font-medium mb-4">Today’s Focus</h2>
 
+        <p className="text-sm text-gray-600 mb-4">
+          These are the tasks that deserve your attention today.
+        </p>
+
         {focusTasks.length === 0 ? (
           <p className="text-gray-500">
             No planned tasks. You’re all caught up 🎉

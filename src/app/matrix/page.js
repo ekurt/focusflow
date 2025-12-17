@@ -24,9 +24,9 @@ export default function MatrixPage() {
         Priority Matrix
       </h1>
 
-      <p className="text-sm text-gray-600 mb-8">
-        Visualize your tasks based on impact and effort to quickly identify what
-        to focus on and what to avoid.
+      <p className="text-sm text-gray-600 mb-8 max-w-2xl">
+        Tasks in the top-left quadrant usually deliver the most value with the
+        least effort.
       </p>
 
       {tasks.length === 0 && (

@@ -20,7 +20,7 @@ export default function TasksPage() {
 
       <h1 className="text-3xl font-semibold tracking-tight mb-2">Tasks</h1>
 
-      <p className="text-sm text-gray-600 mb-8">
+      <p className="text-sm text-gray-600 mb-8 max-w-2xl">
         Capture everything you need to do, assign impact and effort, and let
         FocusFlow calculate what truly deserves your attention.
       </p>
@@ -29,7 +29,10 @@ export default function TasksPage() {
 
       {tasks.length === 0 && (
         <div className="mt-8 rounded-lg border border-dashed p-6 text-center">
-          <p className="text-gray-600">You don’t have any tasks yet.</p>
+          <p className="text-gray-600">
+            You don’t have any tasks yet. Start by adding something meaningful
+            to focus on.
+          </p>
         </div>
       )}
 

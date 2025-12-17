@@ -21,13 +21,13 @@ export default function FocusPage() {
         Daily Focus
       </h1>
 
-      <p className="text-sm text-gray-600 mb-8">
+      <p className="text-sm text-gray-600 mb-8 max-w-2xl">
         Focus only on these tasks today.
       </p>
 
       {focusTasks.length === 0 && (
         <p className="text-gray-500">
-          You’re clear for today. Add tasks to get started.
+          You’re clear for today. Add tasks to define what truly matters.
         </p>
       )}
 
