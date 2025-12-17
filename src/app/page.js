@@ -1,16 +1,18 @@
 "use client";
 
-import FocusTask from "@/components/FocusTask";
-import StatCard from "@/components/StatCard";
 import { getTasks } from "@/lib/taskService";
 import { useMounted } from "@/lib/useMounted";
 import { useState } from "react";
+import StatCard from "@/components/StatCard";
+import FocusTask from "@/components/FocusTask";
 
 export default function DashboardPage() {
   const mounted = useMounted();
   const [tick, setTick] = useState(0);
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return null;
+  }
 
   const tasks = getTasks();
 
@@ -18,7 +20,6 @@ export default function DashboardPage() {
   const completed = tasks.filter((t) => t.status === "done").length;
   const planned = total - completed;
 
-  // En yüksek öncelikli 3 task
   const focusTasks = [...tasks]
     .filter((t) => t.status === "planned")
     .sort((a, b) => b.priority - a.priority)
@@ -26,19 +27,16 @@ export default function DashboardPage() {
 
   return (
     <div className="max-w-5xl mx-auto py-8 space-y-8">
-      {/* Render trigger */}
       <span className="hidden">{tick}</span>
 
       <h1 className="text-3xl font-semibold">Dashboard</h1>
 
-      {/* STATS */}
       <div className="grid grid-cols-3 gap-4">
         <StatCard label="Total Tasks" value={total} />
         <StatCard label="Planned" value={planned} />
         <StatCard label="Completed" value={completed} />
       </div>
 
-      {/* FOCUS */}
       <div>
         <h2 className="text-xl font-medium mb-4">Today’s Focus</h2>
 
