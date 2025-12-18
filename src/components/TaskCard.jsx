@@ -52,9 +52,8 @@ export default function TaskCard({ task, onChange }) {
 
         <button
           onClick={handleDelete}
-          className="
-            text-gray-400 opacity-0 transition group-hover:opacity-100 hover:text-red-500 cursor-pointer
-          "
+          className="text-gray-400 transition cursor-pointer opacity-100 
+          md:opacity-0 md:group-hover:opacity-100 hover:text-red-500"
           title="Delete task"
         >
           🗑️
