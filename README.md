@@ -120,11 +120,18 @@ http://localhost:3000
 
 ## 🚀 Future Improvements
 
+This project is intentionally released as an MVP.  
+Possible future enhancements include:
+
 - Backend persistence
 - User authentication
 - Weekly charts & trends
-- Task completion flow
-- Mobile optimizations
+- Keyboard shortcuts for faster task entry
+- Dark mode support
+- Subtasks and recurring tasks
+- Data export and backup
+
+These features were consciously postponed to keep the product focused and usable.
 
 ---
 
