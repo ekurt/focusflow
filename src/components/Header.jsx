@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 
 const navItems = [
   { href: "/", label: "Dashboard" },
@@ -13,6 +14,7 @@ const navItems = [
 
 export default function Header() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="bg-white border-b border-gray-200">
@@ -21,12 +23,13 @@ export default function Header() {
         <Link
           href="/"
           className="font-semibold text-lg tracking-tight"
+          onClick={() => setOpen(false)}
         >
           FocusFlow
         </Link>
 
-        {/* Navigation */}
-        <nav className="flex items-center gap-6">
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-6">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
 
@@ -45,7 +48,42 @@ export default function Header() {
             );
           })}
         </nav>
+
+        {/* Mobile Hamburger */}
+        <button
+          className="md:hidden text-gray-700"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+        >
+          ☰
+        </button>
       </div>
+
+      {/* Mobile Menu */}
+      {open && (
+        <div className="md:hidden border-t border-gray-200 bg-white">
+          <nav className="flex flex-col px-4 py-4 gap-3">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href;
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={`text-sm font-medium ${
+                    isActive
+                      ? "text-gray-900"
+                      : "text-gray-600 hover:text-gray-900"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
